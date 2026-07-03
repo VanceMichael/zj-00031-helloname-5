@@ -4,13 +4,30 @@ from pathlib import Path
 HISTORY_FILE = Path(__file__).with_name("greetings.txt")
 
 
+def get_history_records():
+    if not HISTORY_FILE.exists():
+        return []
+    return [line for line in HISTORY_FILE.read_text(encoding="utf-8").splitlines() if line]
+
+
 def show_history():
-    if not HISTORY_FILE.exists() or not HISTORY_FILE.read_text(encoding="utf-8").strip():
+    records = get_history_records()
+    if not records:
         print("暂无历史问候记录。")
         return
 
     print("历史问候记录：")
-    print(HISTORY_FILE.read_text(encoding="utf-8").rstrip())
+    print("\n".join(records))
+
+
+def show_recent_history():
+    records = get_history_records()
+    if not records:
+        print("暂无历史问候记录，先输入名字生成一条问候吧。")
+        return
+
+    print("最近 3 条问候记录：")
+    print("\n".join(records[-3:]))
 
 
 def add_greeting():
@@ -36,7 +53,8 @@ def main():
         print("\n请选择：")
         print("1. 输入名字并问候")
         print("2. 查看历史问候记录")
-        print("3. 退出")
+        print("3. 查看最近 3 条问候记录")
+        print("4. 退出")
         choice = input("请输入选项：").strip()
 
         if choice == "1":
@@ -44,10 +62,12 @@ def main():
         elif choice == "2":
             show_history()
         elif choice == "3":
+            show_recent_history()
+        elif choice == "4":
             print("再见！")
             break
         else:
-            print("无效选项，请输入 1、2 或 3。")
+            print("无效选项，请输入 1、2、3 或 4。")
 
 
 if __name__ == "__main__":
