@@ -14,10 +14,13 @@ def show_history():
 
 
 def add_greeting():
-    name = input("请输入名字：").strip()
-    if not name:
-        print("名字不能为空。")
-        return
+    while True:
+        name = input("请输入名字（直接回车重新输入，输入 q 退出）：").strip()
+        if name.lower() == "q":
+            return
+        if name:
+            break
+        print("名字不能为空，请重新输入，或输入 q 退出。")
 
     now = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     greeting = f"你好，{name}！"
